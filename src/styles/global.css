@@ -1,0 +1,403 @@
+/* Cache bust: 2024-01-15 */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+  
+  body {
+    @apply bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+  
+  /* Ensure floating chatbot is not affected by other styles */
+  .floating-chatbot,
+  .floating-chatbot * {
+    box-sizing: border-box !important;
+  }
+  
+  /* Ensure input area is always visible in embedded mode */
+  .floating-chatbot .chat-input-container,
+  .floating-chatbot .chat-input-container-chatgpt {
+    flex-shrink: 0 !important;
+    min-height: 60px !important;
+  }
+  
+  /* Ensure proper flex layout for embedded chat */
+  .floating-chatbot .h-full.flex.flex-col {
+    min-height: 0 !important;
+  }
+  
+  /* Force input area to be visible */
+  .floating-chatbot .chat-input-container,
+  .floating-chatbot .chat-input-container-chatgpt,
+  .floating-chatbot [class*="border-t"] {
+    position: relative !important;
+    z-index: 10 !important;
+    background: white !important;
+  }
+  
+  .dark .floating-chatbot .chat-input-container,
+  .dark .floating-chatbot .chat-input-container-chatgpt,
+  .dark .floating-chatbot [class*="border-t"] {
+    background: #1f2937 !important;
+  }
+}
+
+@layer components {
+  .chat-container {
+    @apply w-full h-screen flex flex-col p-2 sm:p-4;
+  }
+  
+  .chat-container-chatgpt {
+    @apply w-full h-screen flex flex-col p-4 sm:p-6;
+  }
+  
+  .chat-messages {
+    @apply flex-1 overflow-y-auto space-y-2 mb-4 pr-2;
+  }
+  
+  .chat-input-container {
+    @apply flex gap-2 p-2 sm:p-4 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 max-w-4xl mx-auto w-full;
+  }
+  
+  .chat-input-container-chatgpt {
+    @apply flex gap-3 p-4 bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-200 dark:border-gray-700 w-full max-w-none mx-auto;
+  }
+  
+  .gradient-bg {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+  
+  .gradient-bg-dark {
+    background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+  }
+  
+  .send-button-telegram {
+    @apply flex items-center justify-center w-10 h-10 rounded-full bg-blue-500 hover:bg-blue-600 text-white transition-all duration-200 shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .input-field-chatgpt {
+    @apply flex-1 min-h-[44px] max-h-32 px-0 py-2 bg-transparent border-0 outline-none resize-none text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 text-base leading-relaxed;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Internet Explorer 10+ */
+  }
+  
+  .input-field-chatgpt::-webkit-scrollbar {
+    display: none; /* WebKit browsers */
+  }
+}
+
+/* Hide scrollbar for chat messages */
+.chat-messages::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-messages {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Custom scrollbar for input fields and other elements */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-700 rounded-full;
+  margin: 4px 0;
+}
+
+/* Firefox scrollbar styling */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(59 130 246) rgb(243 244 246);
+}
+
+.dark .custom-scrollbar {
+  scrollbar-color: rgb(59 130 246) rgb(55 65 81);
+}
+
+/* Animation for new messages */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.message-enter {
+  animation: slideIn 0.3s ease-out;
+}
+
+/* Cool scrollbar animations */
+@keyframes scrollbarGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.6);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-blue-400 dark:bg-blue-500 rounded-full;
+  border: 2px solid transparent;
+  background-clip: content-box;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-blue-500 dark:bg-blue-600;
+  transform: scale(1.1);
+  animation: scrollbarGlow 1.5s ease-in-out infinite;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:active {
+  @apply bg-blue-600 dark:bg-blue-700;
+  animation: none;
+}
+
+/* Smooth scrolling behavior */
+.custom-scrollbar {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar when not needed */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar {
+  opacity: 1;
+}
+
+/* Completely hide scrollbars in history modal */
+.history-modal .custom-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.history-modal .custom-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom scrollbar for input fields - always visible */
+.custom-scrollbar.input-scrollbar::-webkit-scrollbar {
+  opacity: 1;
+}
+
+/* Floating Chatbot Animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Floating widget specific styles */
+.floating-widget {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.floating-widget.open {
+  animation: slideInUp 0.3s ease-out;
+}
+
+.floating-widget.closed {
+  animation: slideOutDown 0.3s ease-in;
+}
+
+/* Floating Chatbot Positioning */
+.floating-chatbot {
+  position: fixed !important;
+  bottom: 1.5rem !important;
+  right: 1.5rem !important;
+  z-index: 9999 !important;
+  pointer-events: auto !important;
+}
+
+/* Floating Chatbot Header Styles - Force override */
+.floating-chatbot .chat-header {
+  background-color: #3b82f6 !important; /* bg-blue-500 */
+  color: white !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0.75rem !important;
+  flex-shrink: 0 !important;
+  min-height: 60px !important;
+  z-index: 10 !important;
+  position: relative !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.floating-chatbot .chat-header * {
+  color: white !important;
+}
+
+.floating-chatbot .chat-header h3 {
+  font-weight: 600 !important;
+  font-size: 0.75rem !important;
+  color: white !important;
+}
+
+.floating-chatbot .chat-header p {
+  font-size: 0.75rem !important;
+  opacity: 0.9 !important;
+  color: white !important;
+}
+
+.floating-chatbot .chat-header button {
+  background-color: rgba(255, 255, 255, 0.2) !important;
+  border: none !important;
+  color: white !important;
+}
+
+.floating-chatbot .chat-header button:hover {
+  background-color: rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Force positioning for floating chatbot */
+.App .floating-chatbot {
+  position: fixed !important;
+  bottom: 1.5rem !important;
+  right: 1.5rem !important;
+  z-index: 9999 !important;
+}
+
+/* Notification badge positioning */
+.floating-chatbot .absolute {
+  position: absolute !important;
+  top: -0.25rem !important;
+  right: -0.25rem !important;
+}
+
+/* Dark theme button improvements */
+.dark .floating-chatbot button {
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+.dark .floating-chatbot button:hover {
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Dark theme embedded control buttons */
+.dark .floating-chatbot .bg-gray-50 {
+  background-color: rgb(55 65 81) !important; /* gray-700 */
+}
+
+.dark .floating-chatbot button[class*="bg-gray-200"] {
+  background-color: rgb(75 85 99) !important; /* gray-600 */
+  border: 1px solid rgb(107 114 128) !important; /* gray-500 */
+}
+
+.dark .floating-chatbot button[class*="bg-gray-200"]:hover {
+  background-color: rgb(107 114 128) !important; /* gray-500 */
+  border: 1px solid rgb(156 163 175) !important; /* gray-400 */
+}
+
+/* Responsive adjustments for floating chatbot */
+@media (max-width: 768px) {
+  .floating-chatbot {
+    width: 90vw !important;
+    height: 70vh !important;
+    max-width: none !important;
+    max-height: none !important;
+    bottom: 1rem !important;
+    right: 1rem !important;
+    left: 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .floating-chatbot {
+    width: 95vw !important;
+    height: 80vh !important;
+    bottom: 0.5rem !important;
+    right: 0.5rem !important;
+    left: 0.5rem !important;
+  }
+}
+
+/* Chat button animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutDown {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(100px);
+    opacity: 0;
+  }
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.3s ease-out;
+}
